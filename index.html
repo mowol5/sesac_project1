@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="김새싹의 자기소개 페이지" />
+  <title>김새싹 | 소개서</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Gowun+Dodum&family=Pretendard:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --ink: #172239;
+      --paper: #f8f3e8;
+      --sand: #e7decc;
+      --mint: #c5ddcf;
+      --coral: #e77a62;
+      --night: #202b4a;
+      --moon: #ffe8a7;
+      --line: rgba(29, 42, 42, .22);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(23, 34, 57, .09) .7px, transparent .7px);
+      background-size: 7px 7px;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 40px));
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 28px 0 34px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 20px;
+    }
+
+    .topline, .footer {
+      font: 500 11px/1.2 "DM Mono", monospace;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .topline::before, .topline::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: var(--ink);
+      opacity: .45;
+    }
+    .topline span { padding: 0 14px; }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr);
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--ink);
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, .28), transparent 48%);
+      transition: opacity .35s ease;
+    }
+    .card.is-hovering { transform: translate(-3px, -3px); box-shadow: 12px 12px 0 var(--ink); }
+    .card.is-hovering::after { opacity: 1; }
+
+    .intro { padding: clamp(34px, 6vw, 76px); }
+    .eyebrow {
+      margin: 0 0 28px;
+      color: var(--coral);
+      font: 500 12px/1 "DM Mono", monospace;
+      letter-spacing: .11em;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Gowun Dodum", Pretendard, sans-serif;
+      font-size: clamp(64px, 10vw, 130px);
+      line-height: .98;
+      letter-spacing: -.1em;
+      font-weight: 400;
+    }
+    h1 span { display: block; margin: -.04em 0 0 .58em; color: var(--coral); }
+
+    .statement {
+      max-width: 520px;
+      margin: clamp(36px, 6vw, 76px) 0 0;
+      padding-top: 18px;
+      border-top: 2px solid var(--ink);
+      font-family: "Gowun Dodum", Pretendard, sans-serif;
+      font-size: clamp(20px, 2.4vw, 30px);
+      font-weight: 700;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    .profile {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 4vw, 56px) clamp(24px, 4vw, 48px);
+      border-left: 1.5px solid var(--ink);
+      background: var(--night);
+      color: var(--paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 46px;
+    }
+
+    .stamp {
+      position: relative;
+      z-index: 1;
+      width: 118px;
+      aspect-ratio: 1;
+      margin-left: auto;
+      border: 1.5px solid var(--moon);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font: 500 11px/1.45 "DM Mono", monospace;
+      transform: rotate(12deg);
+      color: var(--moon);
+      box-shadow: 4px 4px 0 var(--coral);
+    }
+
+    .moon {
+      position: absolute;
+      width: clamp(210px, 27vw, 330px);
+      aspect-ratio: 1;
+      right: clamp(-96px, -7vw, -50px);
+      top: clamp(104px, 15vw, 160px);
+      border-radius: 50%;
+      background: var(--moon);
+      box-shadow: 0 0 0 13px rgba(255, 232, 167, .12), 0 0 48px rgba(255, 232, 167, .35);
+      opacity: .95;
+      transition: transform .7s cubic-bezier(.2, .9, .2, 1), box-shadow .5s ease;
+    }
+    .moon::before, .moon::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(208, 177, 103, .25);
+    }
+    .moon::before { width: 23%; height: 23%; top: 22%; left: 24%; }
+    .moon::after { width: 14%; height: 14%; right: 22%; bottom: 27%; }
+    .stars { position: absolute; inset: 0; pointer-events: none; }
+    .stars::before, .stars::after {
+      content: "✦  ·  ✧  ·  ✦";
+      position: absolute;
+      color: var(--moon);
+      font: 18px/1 "DM Mono", monospace;
+      letter-spacing: 13px;
+      opacity: .8;
+    }
+    .stars::before { top: 22%; left: 11%; transform: rotate(-8deg); }
+    .stars::after { bottom: 10%; right: 3%; transform: rotate(9deg); font-size: 13px; }
+    .profile:hover .moon {
+      transform: translate(-20px, -11px) scale(1.08) rotate(8deg);
+      box-shadow: 0 0 0 16px rgba(255, 232, 167, .15), 0 0 70px rgba(255, 232, 167, .72);
+    }
+    .profile:hover .stars::before { animation: twinkle .9s ease-in-out infinite alternate; }
+    .profile:hover .stars::after { animation: twinkle .65s .15s ease-in-out infinite alternate; }
+    @keyframes twinkle { to { opacity: .25; filter: brightness(1.7); transform: scale(1.4) rotate(8deg); } }
+
+    .profile > div:last-child { position: relative; z-index: 1; }
+    .details { margin: 0; }
+    .detail {
+      padding: 16px 0;
+      border-top: 1px solid rgba(248, 243, 232, .35);
+    }
+    .detail:last-child { border-bottom: 1px solid rgba(248, 243, 232, .35); }
+    dt {
+      margin-bottom: 7px;
+      font: 500 10px/1 "DM Mono", monospace;
+      letter-spacing: .1em;
+    }
+    dd { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -.03em; }
+    a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
+
+    .keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 28px;
+    }
+    .keywords span {
+      border: 1px solid var(--paper);
+      border-radius: 999px;
+      padding: 8px 11px 7px;
+      font: 500 11px/1 "DM Mono", monospace;
+      transition: transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .keywords span:hover { transform: translateY(-4px) rotate(-3deg); background: var(--paper); color: var(--ink); box-shadow: 0 5px 0 rgba(0, 0, 0, .22); }
+    .keywords span:nth-child(2) { background: var(--coral); border-color: var(--coral); color: var(--paper); }
+    .keywords span:nth-child(3) { background: var(--moon); border-color: var(--moon); color: var(--ink); }
+
+    .footer { opacity: .75; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .stamp { animation: float 5s ease-in-out infinite; }
+      @keyframes float { 50% { transform: rotate(8deg) translateY(-7px); } }
+    }
+
+    @media (max-width: 700px) {
+      .page { width: min(100% - 28px, 560px); padding-top: 18px; }
+      .card { grid-template-columns: 1fr; box-shadow: 5px 5px 0 var(--ink); }
+      .profile { border-left: 0; border-top: 1.5px solid var(--ink); gap: 30px; min-height: 440px; }
+      .moon { width: 260px; right: -83px; top: 88px; }
+      h1 { font-size: clamp(62px, 20vw, 94px); }
+      .stamp { width: 94px; }
+      .footer { font-size: 9px; }
+    }
+
+    @media (hover: none) {
+      .card::after { display: none; }
+      .profile .moon { transform: translate(-10px, -4px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topline"><span>Personal introduction / 2026</span></div>
+
+    <section class="card" aria-labelledby="name">
+      <div class="intro">
+        <p class="eyebrow">HELLO, NICE TO MEET YOU</p>
+        <h1 id="name">김<span>새싹</span></h1>
+        <p class="statement">다양한 것에 흥미가 많고,<br>새로운 도전을 좋아합니다.</p>
+      </div>
+
+      <aside class="profile" aria-label="프로필 정보">
+        <div class="moon" aria-hidden="true"></div>
+        <div class="stars" aria-hidden="true"></div>
+        <div class="stamp">CURIOUS<br>&amp; READY<br>TO TRY</div>
+        <div>
+          <dl class="details">
+            <div class="detail"><dt>FIELD</dt><dd>기획 / 편집</dd></div>
+            <div class="detail"><dt>HOBBY</dt><dd>새로운 취미 만들기</dd></div>
+            <div class="detail"><dt>CONTACT</dt><dd><a href="mailto:hello@example.com">hello@example.com</a></dd></div>
+          </dl>
+          <div class="keywords" aria-label="관심 키워드">
+            <span>CURIOUS</span><span>CHALLENGE</span><span>MOONLIGHT</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="footer"><span>Let&apos;s make something interesting.</span><span>01 / 01</span></footer>
+  </main>
+  <script>
+    const card = document.querySelector('.card');
+    card.addEventListener('pointermove', (event) => {
+      const box = card.getBoundingClientRect();
+      card.style.setProperty('--x', `${event.clientX - box.left}px`);
+      card.style.setProperty('--y', `${event.clientY - box.top}px`);
+    });
+    card.addEventListener('pointerenter', () => card.classList.add('is-hovering'));
+    card.addEventListener('pointerleave', () => card.classList.remove('is-hovering'));
+  </script>
+</body>
+</html>
